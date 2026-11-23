@@ -17,7 +17,7 @@ class GetVmFirewallIpset extends Request
 
     public function resolveEndpoint(): string
     {
-        return sprintf('/api/proxmox/vm/%d/firewall/ipset/%s', $this->id, rawurlencode($this->ipset));
+        return sprintf('/api/proxmox/vm/%d/firewall/ipset/%s/content', $this->id, rawurlencode($this->ipset));
     }
 
     /**
