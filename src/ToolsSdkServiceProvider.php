@@ -12,6 +12,8 @@ use VHosting\ToolsSdk\Requests\OqmilterDedicated\GetCounter;
 use VHosting\ToolsSdk\Requests\OqmilterDedicated\GetDkim;
 use VHosting\ToolsSdk\Requests\OqmilterDedicated\GetLimit;
 use VHosting\ToolsSdk\Requests\OqmilterDedicated\GetTimestamp;
+use VHosting\ToolsSdk\Requests\Proxmox\DestroyVmFirewallIpset;
+use VHosting\ToolsSdk\Requests\Proxmox\DestroyVmFirewallIpsetContent;
 use VHosting\ToolsSdk\Requests\Proxmox\FirewallRules\DeleteFirewallRule;
 use VHosting\ToolsSdk\Requests\Proxmox\FirewallRules\StoreFirewallRule;
 use VHosting\ToolsSdk\Requests\Proxmox\FirewallRules\UpdateFirewallRule;
@@ -29,6 +31,7 @@ use VHosting\ToolsSdk\Requests\Proxmox\Kickstart\{DeleteKickstart, GetKickstart,
 use VHosting\ToolsSdk\Requests\Proxmox\Virtio\{CheckVirtioMounted, GetVirtioList, MountVirtio, UnmountVirtio};
 use VHosting\ToolsSdk\Requests\Proxmox\OpenVncProxy;
 use VHosting\ToolsSdk\Requests\Proxmox\SetVmFirewallOptions;
+use VHosting\ToolsSdk\Requests\Proxmox\StoreVmFirewallIpsetContent;
 use VHosting\ToolsSdk\Requests\Proxmox\UpsertVmFirewallIpset;
 use VHosting\ToolsSdk\Requests\S3\CreateS3Bucket;
 use VHosting\ToolsSdk\Requests\S3\DeleteS3Bucket;
@@ -128,9 +131,12 @@ class ToolsSdkServiceProvider extends ServiceProvider
                     
                     // firewall.ipset
                     UpsertVmFirewallIpset::class => Mocks::noContent(),
+                    DestroyVmFirewallIpset::class => Mocks::noContent(),
                     
                     // firewall.ipset.content
                     GetVmFirewallIpset::class => Mocks::emptyArray(),
+                    StoreVmFirewallIpsetContent::class => Mocks::noContent(),
+                    DestroyVmFirewallIpsetContent::class => Mocks::noContent(),
                     
                     // firewall.rules
                     StoreFirewallRule::class => Mocks::noContent(),

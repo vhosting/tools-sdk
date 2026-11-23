@@ -3,6 +3,8 @@
 namespace VHosting\ToolsSdk\Resources;
 
 use Saloon\Http\Connector;
+use VHosting\ToolsSdk\Requests\Proxmox\DestroyVmFirewallIpset;
+use VHosting\ToolsSdk\Requests\Proxmox\DestroyVmFirewallIpsetContent;
 use VHosting\ToolsSdk\Requests\Proxmox\GetVm;
 use VHosting\ToolsSdk\Requests\Proxmox\GetVmBackups;
 use VHosting\ToolsSdk\Requests\Proxmox\GetVmFirewall;
@@ -13,6 +15,7 @@ use VHosting\ToolsSdk\Requests\Proxmox\GetVmSnapshots;
 use VHosting\ToolsSdk\Requests\Proxmox\GetVmStats;
 use VHosting\ToolsSdk\Requests\Proxmox\OpenVncProxy;
 use VHosting\ToolsSdk\Requests\Proxmox\SetVmFirewallOptions;
+use VHosting\ToolsSdk\Requests\Proxmox\StoreVmFirewallIpsetContent;
 use VHosting\ToolsSdk\Requests\Proxmox\UpsertVmFirewallIpset;
 use VHosting\ToolsSdk\Types\Proxmox\Firewall;
 use VHosting\ToolsSdk\Types\Proxmox\FirewallIpset;
@@ -104,6 +107,21 @@ class ProxmoxVmResource
     public function firewallUpsertIpset(string $ipset, array $options = []): void
     {
         $this->connector->send(new UpsertVmFirewallIpset($this->id, $ipset, $options));
+    }
+
+    public function destroyFirewallIpset(string $ipset): void
+    {
+        $this->connector->send(new DestroyVmFirewallIpset($this->id, $ipset));
+    }
+
+    public function storeFirewallIpsetContent(string $ipset, string $cidr, ?string $comment = null): void
+    {
+        $this->connector->send(new StoreVmFirewallIpsetContent($this->id, $ipset, $cidr, $comment));
+    }
+
+    public function destroyFirewallIpsetContent(string $ipset, string $cidr): void
+    {
+        $this->connector->send(new DestroyVmFirewallIpsetContent($this->id, $ipset, $cidr));
     }
     
     public function iso(): ProxmoxVmIsoResource

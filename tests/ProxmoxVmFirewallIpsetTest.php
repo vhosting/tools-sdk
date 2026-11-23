@@ -26,6 +26,48 @@ class ProxmoxVmFirewallIpsetTest extends TestCase
         $this->assertSame($options, $request->body()->all());
     }
 
+    public function test_destroy_firewall_ipset_deletes_the_named_set(): void
+    {
+        $mock = new MockClient([MockResponse::make('', 204)]);
+        $vm = (new ToolsConnector('test-token'))->withMockClient($mock)->proxmox()->vm(123);
+
+        $vm->destroyFirewallIpset('allowed/office');
+
+        $request = $mock->getLastPendingRequest();
+        $this->assertSame(Method::DELETE, $request->getMethod());
+        $this->assertSame('https://tools.vhosting-it.com/api/proxmox/vm/123/firewall/ipset/allowed%2Foffice', $request->getUrl());
+    }
+
+    public function test_store_firewall_ipset_content_sends_cidr_and_optional_comment(): void
+    {
+        $mock = new MockClient([MockResponse::make('', 204), MockResponse::make('', 204)]);
+        $vm = (new ToolsConnector('test-token'))->withMockClient($mock)->proxmox()->vm(123);
+
+        $vm->storeFirewallIpsetContent('allowed/office', '192.0.2.1');
+        $request = $mock->getLastPendingRequest();
+        $this->assertSame(Method::POST, $request->getMethod());
+        $this->assertSame('https://tools.vhosting-it.com/api/proxmox/vm/123/firewall/ipset/allowed%2Foffice/content', $request->getUrl());
+        $this->assertSame(['cidr' => '192.0.2.1'], $request->body()->all());
+
+        $vm->storeFirewallIpsetContent('allowed/office', '2001:db8::/64', 'Office');
+        $this->assertSame(['cidr' => '2001:db8::/64', 'comment' => 'Office'], $mock->getLastPendingRequest()->body()->all());
+    }
+
+    public function test_destroy_firewall_ipset_content_encodes_the_set_and_cidr(): void
+    {
+        $mock = new MockClient([MockResponse::make('', 204)]);
+        $vm = (new ToolsConnector('test-token'))->withMockClient($mock)->proxmox()->vm(123);
+
+        $vm->destroyFirewallIpsetContent('allowed/office', '2001:db8::/64');
+
+        $request = $mock->getLastPendingRequest();
+        $this->assertSame(Method::DELETE, $request->getMethod());
+        $this->assertSame(
+            'https://tools.vhosting-it.com/api/proxmox/vm/123/firewall/ipset/allowed%2Foffice/content/2001%3Adb8%3A%3A%2F64',
+            $request->getUrl(),
+        );
+    }
+
     public function test_firewall_ipset_maps_the_documented_response(): void
     {
         $payload = [
