@@ -33,9 +33,19 @@ class ProxmoxVmResource
     {
     }
     
+    // region COMMON
+    
     public function info(): ProxmoxVm
     {
         return $this->connector->send(new GetVm($this->id))->dto();
+    }
+    
+    /**
+     * @return ProxmoxBackup[]
+     */
+    public function backups(): array
+    {
+        return $this->connector->send(new GetVmBackups($this->id))->dto();
     }
     
     /**
@@ -47,16 +57,11 @@ class ProxmoxVmResource
     }
     
     /**
-     * @return ProxmoxBackup[]
+     * @return Rdns[]
      */
-    public function backups(): array
+    public function rdns(): array
     {
-        return $this->connector->send(new GetVmBackups($this->id))->dto();
-    }
-    
-    public function openVncProxy(): VncProxy
-    {
-        return $this->connector->send(new OpenVncProxy($this->id))->dto();
+        return $this->connector->send(new GetVmRdns($this->id))->dto();
     }
     
     /**
@@ -67,62 +72,17 @@ class ProxmoxVmResource
         return $this->connector->send(new GetVmStats($this->id, $timeframe))->dto();
     }
     
-    /**
-     * @return Rdns[]
-     */
-    public function rdns(): array
+    public function openVncProxy(): VncProxy
     {
-        return $this->connector->send(new GetVmRdns($this->id))->dto();
+        return $this->connector->send(new OpenVncProxy($this->id))->dto();
     }
-
-    public function firewall(): Firewall
+    
+    public function snapshots(): array
     {
-        return $this->connector->send(new GetVmFirewall($this->id))->dto();
+        return $this->connector->send(new GetVmSnapshots($this->id))->dto();
     }
-
-    public function firewallRules(): ProxmoxVmFirewallRulesResource
-    {
-        return new ProxmoxVmFirewallRulesResource($this->connector, $this->id);
-    }
-
-    /**
-     * @param array<string, mixed> $options
-     */
-    public function setFirewallOptions(array $options): void
-    {
-        $this->connector->send(new SetVmFirewallOptions($this->id, $options));
-    }
-
-    /**
-     * @return FirewallIpset[]
-     */
-    public function firewallIpset(string $ipset): array
-    {
-        return $this->connector->send(new GetVmFirewallIpset($this->id, $ipset))->dto();
-    }
-
-    /**
-     * @param array{comment?: string|null, rename?: string|null} $options
-     */
-    public function firewallUpsertIpset(string $ipset, array $options = []): void
-    {
-        $this->connector->send(new UpsertVmFirewallIpset($this->id, $ipset, $options));
-    }
-
-    public function destroyFirewallIpset(string $ipset): void
-    {
-        $this->connector->send(new DestroyVmFirewallIpset($this->id, $ipset));
-    }
-
-    public function storeFirewallIpsetContent(string $ipset, string $cidr, ?string $comment = null): void
-    {
-        $this->connector->send(new StoreVmFirewallIpsetContent($this->id, $ipset, $cidr, $comment));
-    }
-
-    public function destroyFirewallIpsetContent(string $ipset, string $cidr): void
-    {
-        $this->connector->send(new DestroyVmFirewallIpsetContent($this->id, $ipset, $cidr));
-    }
+    
+    // endregion
     
     public function iso(): ProxmoxVmIsoResource
     {
@@ -133,14 +93,14 @@ class ProxmoxVmResource
     {
         return new ProxmoxVmVirtioResource($this->connector, $this->id);
     }
-
+    
     public function kickstart(): ProxmoxVmKickstartResource
     {
         return new ProxmoxVmKickstartResource($this->connector, $this->id);
     }
     
-    public function snapshots(): array
+    public function firewall(): ProxmoxVmFirewallResource
     {
-        return $this->connector->send(new GetVmSnapshots($this->id))->dto();
+        return new ProxmoxVmFirewallResource($this->connector, $this->id);
     }
 }

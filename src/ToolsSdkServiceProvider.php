@@ -60,25 +60,10 @@ class ToolsSdkServiceProvider extends ServiceProvider
             
             if (config('tools-sdk.mock')) {
                 $mockClient = new MockClient([
-                    // promox.iso
-                    CheckIsoMounted::class => Mocks::custom(['mounted' => true, 'iso' => 'Custom ISO name']),
-                    GetIsoList::class => Mocks::emptyArray(),
-                    MountIso::class => Mocks::noContent(),
-                    UnmountIso::class => Mocks::noContent(),
-                    
-                    // promox.virtio
-                    CheckVirtioMounted::class => Mocks::custom(['mounted' => true, 'iso' => 'Custom ISO name']),
-                    GetVirtioList::class => Mocks::emptyArray(),
-                    MountVirtio::class => Mocks::noContent(),
-                    UnmountVirtio::class => Mocks::noContent(),
-                    
-                    // proxmox.kickstart
-                    GetKickstart::class => Mocks::kickstart(),
-                    UpsertKickstart::class => fn(PendingRequest $request) => Mocks::kickstart($request->getRequest()->body()->all()),
-                    DeleteKickstart::class => Mocks::noContent(),
-
-                    // proxmox
+                    // proxmox()->
                     GetPlans::class => Mocks::emptyArray(),
+                    
+                    // proxmox()->vm(x)->
                     GetVm::class => fn(PendingRequest $request) => Mocks::vm($request),
                     GetVmBackups::class => Mocks::custom([
                         ['volid' => 'a', 'size' => '100 MB', 'created' => now()->toIso8601ZuluString()],
@@ -126,57 +111,74 @@ class ToolsSdkServiceProvider extends ServiceProvider
                         ],
                     ]),
                     
-                    // firewall
+                    // proxmox()->vm(x)->iso()->
+                    CheckIsoMounted::class => Mocks::custom(['mounted' => true, 'iso' => 'Custom ISO name']),
+                    GetIsoList::class => Mocks::emptyArray(),
+                    MountIso::class => Mocks::noContent(),
+                    UnmountIso::class => Mocks::noContent(),
+                    
+                    // proxmox()->vm(x)->virtio()->
+                    CheckVirtioMounted::class => Mocks::custom(['mounted' => true, 'iso' => 'Custom ISO name']),
+                    GetVirtioList::class => Mocks::emptyArray(),
+                    MountVirtio::class => Mocks::noContent(),
+                    UnmountVirtio::class => Mocks::noContent(),
+                    
+                    // proxmox()->vm(x)->kickstart()->
+                    GetKickstart::class => Mocks::kickstart(),
+                    UpsertKickstart::class => fn(PendingRequest $request) => Mocks::kickstart($request->getRequest()->body()->all()),
+                    DeleteKickstart::class => Mocks::noContent(),
+                    
+                    // proxmox()->vm(x)->firewall()->
                     GetVmFirewall::class => Mocks::firewall(),
                     
-                    // firewall.ipset
+                    // proxmox()->vm(x)->firewall()->ipset(x)->
                     UpsertVmFirewallIpset::class => Mocks::noContent(),
                     DestroyVmFirewallIpset::class => Mocks::noContent(),
                     
-                    // firewall.ipset.content
+                    // proxmox()->vm(x)->firewall()->ipset(x)->content()->
                     GetVmFirewallIpset::class => Mocks::emptyArray(),
                     StoreVmFirewallIpsetContent::class => Mocks::noContent(),
                     DestroyVmFirewallIpsetContent::class => Mocks::noContent(),
                     
-                    // firewall.rules
+                    // proxmox()->vm(x)->firewall()->rules()->
                     StoreFirewallRule::class => Mocks::noContent(),
                     UpdateFirewallRule::class => Mocks::noContent(),
                     DeleteFirewallRule::class => Mocks::noContent(),
                     
-                    // firewall.options
+                    // proxmox()->vm(x)->firewall()->options()
                     SetVmFirewallOptions::class => Mocks::noContent(),
                     
-                    // task
+                    // createTask(...)
                     CreateTask::class => Mocks::noContent(),
                     
-                    // workflow
+                    // workflow()
                     DispatchWorkflow::class => Mocks::workflow(201),
                     GetWorkflow::class => Mocks::workflow(),
                     GetWorkflows::class => Mocks::emptyPagination(),
                     RetryWorkflow::class => Mocks::noContent(),
                     
-                    // domain
+                    // domain()
                     DomainResource::class => Mocks::domain(),
                     
-                    // checks
+                    // updateChecks(domainId, data)
                     UpdateChecks::class => Mocks::noContent(),
                     
-                    // server
+                    // servers()
                     GetServers::class => Mocks::emptyArray(),
                     
-                    // s3
+                    // s3(x)->
                     GetS3Info::class => fn(PendingRequest $request) => Mocks::s3($request),
                     GetS3Buckets::class => Mocks::s3Buckets(),
                     CreateS3Bucket::class => Mocks::noContent(),
                     DeleteS3Bucket::class => Mocks::noContent(),
                     
-                    // oqmilter dedicated
+                    // oqmilterDedicated(domain)->
                     GetCounter::class => Mocks::custom('69'),
                     GetDkim::class => Mocks::custom('abcdefghi'),
                     GetLimit::class => Mocks::custom('99'),
                     GetTimestamp::class => fn() => Mocks::custom(date('Y-m-d H:i:s')),
                     
-                    // hosting
+                    // hostingAccount(id)
                     GetHostingAccount::class => Mocks::custom([
                         'product_status' => 'active',
                         'product_name' => 'lol',
