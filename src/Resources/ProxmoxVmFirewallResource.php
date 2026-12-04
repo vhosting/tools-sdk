@@ -4,6 +4,7 @@ namespace VHosting\ToolsSdk\Resources;
 
 use Saloon\Http\Connector;
 use VHosting\ToolsSdk\Requests\Proxmox\GetVmFirewall;
+use VHosting\ToolsSdk\Requests\Proxmox\GetVmFirewallIpsets;
 use VHosting\ToolsSdk\Requests\Proxmox\SetVmFirewallOptions;
 use VHosting\ToolsSdk\Types\Proxmox\Firewall;
 
@@ -25,6 +26,14 @@ class ProxmoxVmFirewallResource
         return new ProxmoxVmFirewallRulesResource($this->connector, $this->vmId);
     }
     
+    /**
+     * @return string[]
+     */
+    public function ipsets(): array
+    {
+        return $this->connector->send(new GetVmFirewallIpsets($this->vmId))->dto();
+    }
+
     public function ipset(string $ipset): ProxmoxVmFirewallIpsetResource
     {
         return new ProxmoxVmFirewallIpsetResource($this->connector, $this->vmId, $ipset);

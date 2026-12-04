@@ -22,6 +22,7 @@ use VHosting\ToolsSdk\Requests\Proxmox\GetVm;
 use VHosting\ToolsSdk\Requests\Proxmox\GetVmBackups;
 use VHosting\ToolsSdk\Requests\Proxmox\GetVmFirewall;
 use VHosting\ToolsSdk\Requests\Proxmox\GetVmFirewallIpset;
+use VHosting\ToolsSdk\Requests\Proxmox\GetVmFirewallIpsets;
 use VHosting\ToolsSdk\Requests\Proxmox\GetVmIps;
 use VHosting\ToolsSdk\Requests\Proxmox\GetVmRdns;
 use VHosting\ToolsSdk\Requests\Proxmox\GetVmSnapshots;
@@ -130,6 +131,7 @@ class ToolsSdkServiceProvider extends ServiceProvider
                     
                     // proxmox()->vm(id)->firewall()->
                     GetVmFirewall::class => Mocks::firewall(),
+                    GetVmFirewallIpsets::class => Mocks::emptyArray(),
                     
                     // proxmox()->vm(id)->firewall()->ipset(x)->
                     UpsertVmFirewallIpset::class => Mocks::noContent(),
