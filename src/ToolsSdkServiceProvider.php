@@ -63,7 +63,7 @@ class ToolsSdkServiceProvider extends ServiceProvider
                     // proxmox()->
                     GetPlans::class => Mocks::emptyArray(),
                     
-                    // proxmox()->vm(x)->
+                    // proxmox()->vm(id)->
                     GetVm::class => fn(PendingRequest $request) => Mocks::vm($request),
                     GetVmBackups::class => Mocks::custom([
                         ['volid' => 'a', 'size' => '100 MB', 'created' => now()->toIso8601ZuluString()],
@@ -111,41 +111,41 @@ class ToolsSdkServiceProvider extends ServiceProvider
                         ],
                     ]),
                     
-                    // proxmox()->vm(x)->iso()->
+                    // proxmox()->vm(id)->iso()->
                     CheckIsoMounted::class => Mocks::custom(['mounted' => true, 'iso' => 'Custom ISO name']),
                     GetIsoList::class => Mocks::emptyArray(),
                     MountIso::class => Mocks::noContent(),
                     UnmountIso::class => Mocks::noContent(),
                     
-                    // proxmox()->vm(x)->virtio()->
+                    // proxmox()->vm(id)->virtio()->
                     CheckVirtioMounted::class => Mocks::custom(['mounted' => true, 'iso' => 'Custom ISO name']),
                     GetVirtioList::class => Mocks::emptyArray(),
                     MountVirtio::class => Mocks::noContent(),
                     UnmountVirtio::class => Mocks::noContent(),
                     
-                    // proxmox()->vm(x)->kickstart()->
+                    // proxmox()->vm(id)->kickstart()->
                     GetKickstart::class => Mocks::kickstart(),
                     UpsertKickstart::class => fn(PendingRequest $request) => Mocks::kickstart($request->getRequest()->body()->all()),
                     DeleteKickstart::class => Mocks::noContent(),
                     
-                    // proxmox()->vm(x)->firewall()->
+                    // proxmox()->vm(id)->firewall()->
                     GetVmFirewall::class => Mocks::firewall(),
                     
-                    // proxmox()->vm(x)->firewall()->ipset(x)->
+                    // proxmox()->vm(id)->firewall()->ipset(x)->
                     UpsertVmFirewallIpset::class => Mocks::noContent(),
                     DestroyVmFirewallIpset::class => Mocks::noContent(),
                     
-                    // proxmox()->vm(x)->firewall()->ipset(x)->content()->
+                    // proxmox()->vm(id)->firewall()->ipset(x)->content()->
                     GetVmFirewallIpset::class => Mocks::emptyArray(),
                     StoreVmFirewallIpsetContent::class => Mocks::noContent(),
                     DestroyVmFirewallIpsetContent::class => Mocks::noContent(),
                     
-                    // proxmox()->vm(x)->firewall()->rules()->
+                    // proxmox()->vm(id)->firewall()->rules()->
                     StoreFirewallRule::class => Mocks::noContent(),
                     UpdateFirewallRule::class => Mocks::noContent(),
                     DeleteFirewallRule::class => Mocks::noContent(),
                     
-                    // proxmox()->vm(x)->firewall()->options()
+                    // proxmox()->vm(id)->firewall()->options()
                     SetVmFirewallOptions::class => Mocks::noContent(),
                     
                     // createTask(...)
@@ -166,7 +166,7 @@ class ToolsSdkServiceProvider extends ServiceProvider
                     // servers()
                     GetServers::class => Mocks::emptyArray(),
                     
-                    // s3(x)->
+                    // s3(id)->
                     GetS3Info::class => fn(PendingRequest $request) => Mocks::s3($request),
                     GetS3Buckets::class => Mocks::s3Buckets(),
                     CreateS3Bucket::class => Mocks::noContent(),
