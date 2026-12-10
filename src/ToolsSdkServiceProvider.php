@@ -33,6 +33,7 @@ use VHosting\ToolsSdk\Requests\Proxmox\Virtio\{CheckVirtioMounted, GetVirtioList
 use VHosting\ToolsSdk\Requests\Proxmox\OpenVncProxy;
 use VHosting\ToolsSdk\Requests\Proxmox\SetVmFirewallOptions;
 use VHosting\ToolsSdk\Requests\Proxmox\StoreVmFirewallIpsetContent;
+use VHosting\ToolsSdk\Requests\Proxmox\UpdateVmFirewallIpsetContent;
 use VHosting\ToolsSdk\Requests\Proxmox\UpsertVmFirewallIpset;
 use VHosting\ToolsSdk\Requests\S3\CreateS3Bucket;
 use VHosting\ToolsSdk\Requests\S3\DeleteS3Bucket;
@@ -140,6 +141,7 @@ class ToolsSdkServiceProvider extends ServiceProvider
                     // proxmox()->vm(id)->firewall()->ipset(x)->content()->
                     GetVmFirewallIpset::class => Mocks::emptyArray(),
                     StoreVmFirewallIpsetContent::class => Mocks::noContent(),
+                    UpdateVmFirewallIpsetContent::class => Mocks::noContent(),
                     DestroyVmFirewallIpsetContent::class => Mocks::noContent(),
                     
                     // proxmox()->vm(id)->firewall()->rules()->

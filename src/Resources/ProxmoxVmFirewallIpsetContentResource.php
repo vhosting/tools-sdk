@@ -3,14 +3,10 @@
 namespace VHosting\ToolsSdk\Resources;
 
 use Saloon\Http\Connector;
-use VHosting\ToolsSdk\Requests\Proxmox\DestroyVmFirewallIpset;
 use VHosting\ToolsSdk\Requests\Proxmox\DestroyVmFirewallIpsetContent;
-use VHosting\ToolsSdk\Requests\Proxmox\GetVmFirewall;
 use VHosting\ToolsSdk\Requests\Proxmox\GetVmFirewallIpset;
-use VHosting\ToolsSdk\Requests\Proxmox\SetVmFirewallOptions;
 use VHosting\ToolsSdk\Requests\Proxmox\StoreVmFirewallIpsetContent;
-use VHosting\ToolsSdk\Requests\Proxmox\UpsertVmFirewallIpset;
-use VHosting\ToolsSdk\Types\Proxmox\Firewall;
+use VHosting\ToolsSdk\Requests\Proxmox\UpdateVmFirewallIpsetContent;
 use VHosting\ToolsSdk\Types\Proxmox\FirewallIpset;
 
 class ProxmoxVmFirewallIpsetContentResource
@@ -33,6 +29,11 @@ class ProxmoxVmFirewallIpsetContentResource
     public function store(string $cidr, ?string $comment = null): void
     {
         $this->connector->send(new StoreVmFirewallIpsetContent($this->vmId, $this->ipset, $cidr, $comment));
+    }
+    
+    public function update(string $cidr, string $comment): void
+    {
+        $this->connector->send(new UpdateVmFirewallIpsetContent($this->vmId, $this->ipset, $cidr, $comment));
     }
     
     public function destroy(string $cidr): void
