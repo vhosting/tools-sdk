@@ -31,7 +31,7 @@ class ProxmoxVmFirewallIpsetContentResource
         $this->connector->send(new StoreVmFirewallIpsetContent($this->vmId, $this->ipset, $cidr, $comment));
     }
     
-    public function update(string $cidr, string $comment): void
+    public function update(string $cidr, ?string $comment): void
     {
         $this->connector->send(new UpdateVmFirewallIpsetContent($this->vmId, $this->ipset, $cidr, $comment));
     }

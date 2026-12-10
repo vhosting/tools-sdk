@@ -17,7 +17,7 @@ class UpdateVmFirewallIpsetContent extends Request implements HasBody
         protected readonly int $vmId,
         protected readonly string $ipset,
         protected readonly string $cidr,
-        protected readonly string $comment,
+        protected readonly ?string $comment,
     ) {
     }
 
