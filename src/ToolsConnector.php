@@ -2,10 +2,12 @@
 
 namespace VHosting\ToolsSdk;
 
+use Illuminate\Validation\ValidationException;
 use Saloon\Contracts\Authenticator;
 use Saloon\Http\Auth\TokenAuthenticator;
 use Saloon\Http\Connector;
 use Saloon\Http\Request;
+use Saloon\Http\Response;
 use Saloon\PaginationPlugin\Contracts\HasPagination;
 use Saloon\PaginationPlugin\Paginator;
 use Saloon\Traits\Plugins\AcceptsJson;
@@ -23,6 +25,7 @@ use VHosting\ToolsSdk\Types\Enums\TaskPriority;
 use VHosting\ToolsSdk\Types\Enums\TaskStatus;
 use VHosting\ToolsSdk\Types\Hosting\Account;
 use VHosting\ToolsSdk\Types\Server;
+use Throwable;
 
 class ToolsConnector extends Connector implements HasPagination
 {
@@ -65,6 +68,21 @@ class ToolsConnector extends Connector implements HasPagination
     public function defaultConfig(): array
     {
         return $this->guzzleOptions;
+    }
+    
+    public function getRequestException(Response $response, ?Throwable $senderException): ?Throwable
+    {
+        if ($response->status() === 422) {
+            $errors = $response->json('errors');
+            
+            if (! is_array($errors) || $errors === []) {
+                $errors = ['message' => $response->json('message') ?? 'The given data was invalid.'];
+            }
+            
+            return ValidationException::withMessages($errors);
+        }
+        
+        return null;
     }
     
     public function paginate(Request $request): Paginator

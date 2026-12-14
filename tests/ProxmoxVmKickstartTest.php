@@ -1,6 +1,7 @@
 <?php
 
-use PHPUnit\Framework\TestCase;
+use Illuminate\Validation\ValidationException;
+use Orchestra\Testbench\TestCase;
 use Saloon\Enums\Method;
 use Saloon\Exceptions\Request\RequestException;
 use Saloon\Http\Faking\MockClient;
@@ -102,7 +103,7 @@ class ProxmoxVmKickstartTest extends TestCase
         $mock = new MockClient([MockResponse::make(['message' => 'The content field is required.'], 422)]);
         $connector = (new ToolsConnector('test-token'))->withMockClient($mock);
 
-        $this->expectException(RequestException::class);
+        $this->expectException(ValidationException::class);
 
         $connector->proxmox()->vm(123)->kickstart()->upsert(
             enabled: true,
