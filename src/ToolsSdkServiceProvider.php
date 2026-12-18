@@ -8,6 +8,7 @@ use Saloon\Http\Faking\MockClient;
 use Saloon\Http\PendingRequest;
 use VHosting\ToolsSdk\Requests\Checks\UpdateChecks;
 use VHosting\ToolsSdk\Requests\Hosting\GetHostingAccount;
+use VHosting\ToolsSdk\Requests\Hosting\GetHostingLoginUrl;
 use VHosting\ToolsSdk\Requests\OqmilterDedicated\GetCounter;
 use VHosting\ToolsSdk\Requests\OqmilterDedicated\GetDkim;
 use VHosting\ToolsSdk\Requests\OqmilterDedicated\GetLimit;
@@ -182,13 +183,14 @@ class ToolsSdkServiceProvider extends ServiceProvider
                     GetLimit::class => Mocks::custom('99'),
                     GetTimestamp::class => fn() => Mocks::custom(date('Y-m-d H:i:s')),
                     
-                    // hostingAccount(id)
+                    // hosting(id)->
                     GetHostingAccount::class => Mocks::custom([
                         'product_status' => 'active',
                         'product_name' => 'lol',
                         'domain' => 'foo',
                         'data' => []
                     ]),
+                    GetHostingLoginUrl::class => Mocks::custom(['url' => 'https://example.com/login']),
                 ]);
                 
                 $connector->withMockClient($mockClient);

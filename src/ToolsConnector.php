@@ -13,17 +13,16 @@ use Saloon\PaginationPlugin\Paginator;
 use Saloon\Traits\Plugins\AcceptsJson;
 use Saloon\Traits\Plugins\AlwaysThrowOnErrors;
 use VHosting\ToolsSdk\Requests\Checks\UpdateChecks;
-use VHosting\ToolsSdk\Requests\Hosting\GetHostingAccount;
 use VHosting\ToolsSdk\Requests\Servers\GetServers;
 use VHosting\ToolsSdk\Requests\Task\CreateTask;
 use VHosting\ToolsSdk\Resources\DomainResource;
+use VHosting\ToolsSdk\Resources\HostingResource;
 use VHosting\ToolsSdk\Resources\OqmilterDedicatedResource;
 use VHosting\ToolsSdk\Resources\ProxmoxResource;
 use VHosting\ToolsSdk\Resources\S3Resource;
 use VHosting\ToolsSdk\Resources\WorkflowResource;
 use VHosting\ToolsSdk\Types\Enums\TaskPriority;
 use VHosting\ToolsSdk\Types\Enums\TaskStatus;
-use VHosting\ToolsSdk\Types\Hosting\Account;
 use VHosting\ToolsSdk\Types\Server;
 use Throwable;
 
@@ -110,6 +109,11 @@ class ToolsConnector extends Connector implements HasPagination
         return new DomainResource($this);
     }
     
+    public function hosting(int $id): HostingResource
+    {
+        return new HostingResource($this, $id);
+    }
+    
     public function oqmilterDedicated(string $domain): OqmilterDedicatedResource
     {
         return new OqmilterDedicatedResource($this, $domain);
@@ -151,10 +155,5 @@ class ToolsConnector extends Connector implements HasPagination
     public function servers(): array
     {
         return $this->send(new GetServers())->dto();
-    }
-    
-    public function hostingAccount(int $id): Account
-    {
-        return $this->send(new GetHostingAccount($id))->dto();
     }
 }

@@ -5,6 +5,7 @@ namespace VHosting\ToolsSdk\Facades;
 use Illuminate\Support\Facades\Facade;
 use Saloon\Laravel\Facades\Saloon;
 use VHosting\ToolsSdk\Resources\DomainResource;
+use VHosting\ToolsSdk\Resources\HostingResource;
 use VHosting\ToolsSdk\Resources\OqmilterDedicatedResource;
 use VHosting\ToolsSdk\Resources\ProxmoxResource;
 use VHosting\ToolsSdk\Resources\S3Resource;
@@ -20,6 +21,7 @@ use VHosting\ToolsSdk\Types\Server;
  * @method static void updateChecks(int $domainId, array $data)
  * @method static Server[] servers()
  * @method static OqmilterDedicatedResource oqmilterDedicated(string $domain)
+ * @method static HostingResource hosting(int $id)
  * @see \VHosting\ToolsSdk\ToolsConnector
  */
 class ToolsSdk extends Facade
